@@ -1,0 +1,117 @@
+{
+  "schema_version": 1,
+  "name": "Xbox Voxel Demo",
+  "kind": "active_demo",
+  "env_map": {
+    "mode": "XBOX_VOXEL_DEMO_MODE",
+    "api_probe": "XBOX_VOXEL_DEMO_API_PROBE",
+    "uma_initial_common": "XBOX_VOXEL_DEMO_UMA_COMMON",
+    "reflection_enabled": "XBOX_VOXEL_DEMO_REFLECTIONS",
+    "streaming": "XBOX_VOXEL_DEMO_STREAMING",
+    "display_probe": "XBOX_VOXEL_DEMO_DISPLAY",
+    "present": "XBOX_VOXEL_DEMO_PRESENT",
+    "capture_every": "XBOX_VOXEL_DEMO_CAPTURE_EVERY",
+    "frames": "XBOX_VOXEL_DEMO_FRAMES",
+    "dispatches": "XBOX_VOXEL_DEMO_DISPATCHES",
+    "hook_log": "XBOX_VOXEL_DEMO_HOOK_LOG"
+  },
+  "executables": {
+    "pc": "../xbox-voxel-demo/build/pc/xbox-voxel-demo.exe",
+    "xbox": "../xbox-voxel-demo/build/xbox/xbox-voxel-demo.exe",
+    "hook_dll": "title_hooks/build/xbox_voxel_demo_hooks.dll"
+  },
+  "build": {
+    "command": ["pwsh", "-NoProfile", "-File", "build_all.ps1"],
+    "materials_command": ["python", "../xbox-voxel-demo/materials.py", "cache/materials"],
+    "materials_dir": "cache/materials"
+  },
+  "shaders": {
+    "pack_dir": "cache/pcsh",
+    "pack_name": "voxel.pcshp",
+    "max_wave": 32,
+    "jobs": 3,
+    "inputs": [
+      "../xbox-voxel-demo/build/shaders/xbox/vs.cso",
+      "../xbox-voxel-demo/build/shaders/xbox/ps.cso",
+      "../xbox-voxel-demo/build/shaders/xbox/cs.cso",
+      "../xbox-voxel-demo/build/shaders/xbox/pshdr.cso",
+      "../xbox-voxel-demo/build/shaders/xbox/vsresolve.cso",
+      "../xbox-voxel-demo/build/shaders/xbox/psresolve.cso"
+    ],
+    "compute_shader": "../xbox-voxel-demo/build/shaders/xbox/cs.cso"
+  },
+  "runtime": {
+    "required_files": [
+      "boxpcxs-host.exe",
+      "d3d12_xs.dll",
+      "xmem.dll",
+      "xg_xs.dll",
+      "xgameruntime.dll",
+      "XCRDAPI.dll",
+      "amd_fidelityfx_loader_xbox.dll",
+      "amd_fidelityfx_upscaler_xbox.dll",
+      "amd_fidelityfx_dx12.dll"
+    ],
+    "default_runtime_bin": "../boxpcxs/bin"
+  },
+  "defaults": {
+    "mode": "uma-tiled",
+    "api_probe": "none",
+    "console_profile": "XSS",
+    "frames": 60,
+    "dispatches": 4,
+    "timeout_seconds": 90,
+    "sample_ms": 250,
+    "out_root": "results",
+    "env": {
+      "PC_COMPAT_XCRDAPI_BCPACK_CACHE": "0",
+      "PC_COMPAT_XCRDAPI_BCPACK_DECODE": "1",
+      "PC_COMPAT_XCRDAPI_BCPACK_NEUTRAL_OK": "0"
+    }
+  },
+  "modes": [
+    "standard",
+    "uma-buffer",
+    "uma-tex-linear",
+    "uma-tex-tiled",
+    "uma-linear",
+    "uma-tiled",
+    "descriptor-churn",
+    "uma-descriptor-churn",
+    "async-compute",
+    "uma-async-compute",
+    "indirect-batch",
+    "uma-indirect-batch",
+    "hdr-alias",
+    "uma-hdr-alias",
+    "heavy-stress",
+    "uma-heavy-stress"
+  ],
+  "api_probes": [
+    "none",
+    "default-device",
+    "standard-list",
+    "committed-rt"
+  ],
+  "validation": {
+    "structured_result_file": "result.json",
+    "require_frame_bmp": true,
+    "expected_checks": {
+      "ray_errors": 0,
+      "reflection_errors": 0,
+      "dynamic_errors": 0,
+      "pattern_errors": 0,
+      "descriptor_errors": 0,
+      "indirect_errors": 0,
+      "alias_errors": 0
+    },
+    "required_hook_patterns": [
+      "CPU_ISA callback=1",
+      "XBOX_VOXEL_DEMO_HOOK_OK",
+      "FFX_CONTROL valid=1",
+      "TITLE_END"
+    ],
+    "display_hook_pattern": "DISPLAY_RESERVE .*hr=00000000",
+    "streaming_hook_pattern": "STREAM_PUBLISH"
+  }
+}
