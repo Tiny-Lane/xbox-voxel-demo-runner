@@ -36,7 +36,10 @@
       "../xbox-voxel-demo/build/shaders/xbox/cs.cso",
       "../xbox-voxel-demo/build/shaders/xbox/pshdr.cso",
       "../xbox-voxel-demo/build/shaders/xbox/vsresolve.cso",
-      "../xbox-voxel-demo/build/shaders/xbox/psresolve.cso"
+      "../xbox-voxel-demo/build/shaders/xbox/psresolve.cso",
+      "../xbox-voxel-demo/build/shaders/xbox/cscompact.cso",
+      "../xbox-voxel-demo/build/shaders/xbox/cswide.cso",
+      "../xbox-voxel-demo/build/shaders/xbox/csatlas.cso"
     ],
     "compute_shader": "../xbox-voxel-demo/build/shaders/xbox/cs.cso"
   },
@@ -103,7 +106,10 @@
       "pattern_errors": 0,
       "descriptor_errors": 0,
       "indirect_errors": 0,
-      "alias_errors": 0
+      "alias_errors": 0,
+      "cluster_errors": 0,
+      "ownership_errors": 0,
+      "lifecycle_errors": 0
     },
     "required_hook_patterns": [
       "CPU_ISA callback=1",
