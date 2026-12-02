@@ -34,4 +34,4 @@ pwsh -NoProfile -File ../boxpcxs-runner/run.ps1 -Manifest ./runner-manifest.json
 - [Tiny-Lane/boxpcxs](https://github.com/Tiny-Lane/boxpcxs) -- generic C++20 Xbox Series X|S (Scarlett / GDKX) to Windows x64 runtime compatibility layer
 - [Tiny-Lane/boxpcxs-runner](https://github.com/Tiny-Lane/boxpcxs-runner) -- target-agnostic runner, diagnostic collector, offline PSO precompiler, and automated test framework
 - [Tiny-Lane/xbox-voxel-demo](https://github.com/Tiny-Lane/xbox-voxel-demo) -- pure Windows/Xbox Scarlett deterministic 3D voxel workload and stress benchmark
-- [Tiny-Lane/vicebox](https://github.com/Tiny-Lane/vicebox) -- mapped-title adapter (`BoxPcXsTitleHooksV1`), WPF launcher GUI, and isolated GPL-3.0 offline `PCSHPK01` shader transcoder
+- [Tiny-Lane/vicebox](https://github.com/Tiny-Lane/vicebox) -- Americas (`game_scarlett_master.exe` v1.0.2.1) runtime hooks (`BoxPcXsTitleHooksV1`), WPF launcher GUI, and isolated GPL-3.0 offline `PCSHPK01` shader transcoder
