@@ -18,8 +18,8 @@ Mirrors the thin title-adapter role: `xbox-voxel-demo` contains pure game source
 # Build game binaries (sibling ../xbox-voxel-demo) and title hooks
 pwsh -NoProfile -File build_all.ps1
 
-# Translate shaders (supply an external PCSH transcoder via -Transcoder or $env:PC_COMPAT_SHADER_TRANSCODER) and run a validation / performance suite
-pwsh -NoProfile -File ../boxpcxs-runner/run.ps1 -Manifest ./runner-manifest.json -Translate -Transcoder path/to/pc_compat_shader_transcoder.exe -Mode standard
+# Translate shaders (supply pc_compat_shader_transcoder.exe from vicebox/tools/shader_cache_transcoder via -Transcoder or $env:PC_COMPAT_SHADER_TRANSCODER) and run a validation / performance suite
+pwsh -NoProfile -File ../boxpcxs-runner/run.ps1 -Manifest ./runner-manifest.json -Translate -Transcoder ../vicebox/tools/shader_cache_transcoder/target/release/pc_compat_shader_transcoder.exe -Mode standard
 pwsh -NoProfile -File ../boxpcxs-runner/run.ps1 -Manifest ./runner-manifest.json -Mode uma-tex-tiled -Present
 pwsh -NoProfile -File ../boxpcxs-runner/run.ps1 -Manifest ./runner-manifest.json -Mode uma-indirect-batch -Profile Performance
 pwsh -NoProfile -File ../boxpcxs-runner/run.ps1 -Manifest ./runner-manifest.json -Mode uma-hdr-alias -Profile Performance
@@ -28,3 +28,10 @@ pwsh -NoProfile -File ../boxpcxs-runner/run.ps1 -Manifest ./runner-manifest.json
 # Quick single-stage run (Xbox via BoxPCXS host, or add -SkipHost for native PC)
 pwsh -NoProfile -File ../boxpcxs-runner/run.ps1 -Manifest ./runner-manifest.json -Action launch -Mode uma-tex-tiled -Present
 ```
+
+## Companion Repositories
+
+- [Tiny-Lane/boxpcxs](https://github.com/Tiny-Lane/boxpcxs) -- generic C++20 Xbox Series X|S (Scarlett / GDKX) to Windows x64 runtime compatibility layer
+- [Tiny-Lane/boxpcxs-runner](https://github.com/Tiny-Lane/boxpcxs-runner) -- target-agnostic runner, diagnostic collector, offline PSO precompiler, and automated test framework
+- [Tiny-Lane/xbox-voxel-demo](https://github.com/Tiny-Lane/xbox-voxel-demo) -- pure Windows/Xbox Scarlett deterministic 3D voxel workload and stress benchmark
+- [Tiny-Lane/vicebox](https://github.com/Tiny-Lane/vicebox) -- mapped-title adapter (`BoxPcXsTitleHooksV1`), WPF launcher GUI, and isolated GPL-3.0 offline `PCSHPK01` shader transcoder
