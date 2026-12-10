@@ -55,6 +55,7 @@
       "amd_fidelityfx_upscaler_xbox.dll",
       "amd_fidelityfx_dx12.dll"
     ],
+    "default_transcoder": "../boxpcxs/tools/shader_cache_transcoder/target/release/pc_compat_shader_transcoder.exe",
     "default_runtime_bin": "../boxpcxs/bin"
   },
   "defaults": {
